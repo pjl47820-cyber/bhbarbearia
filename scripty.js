@@ -5,8 +5,90 @@
 // - Sistema de agendamento com horários
 // - Painel administrativo completo
 // - Gerenciamento de galeria, serviços, promoções e localização
-// - Armazenamento local (localStorage)
+// - Armazenamento em nuvem (Firebase) - VISÍVEL PARA TODOS
 // ═══════════════════════════════════════════════════════════════════════════
+
+// ───────────────────────────────────────────────────────────────────────────
+// CONFIGURAÇÃO DO FIREBASE (BANCO DE DADOS EM NUVEM)
+// ───────────────────────────────────────────────────────────────────────────
+// IMPORTANTE: Substitua com suas próprias credenciais do Firebase
+// Tutorial completo no final deste arquivo
+// ───────────────────────────────────────────────────────────────────────────
+const firebaseConfig = {
+    apiKey: "AIzaSyDEMO-KEY-SUBSTITUA-PELA-SUA",
+    authDomain: "mdkbarber-demo.firebaseapp.com",
+    databaseURL: "https://mdkbarber-demo-default-rtdb.firebaseio.com",
+    projectId: "mdkbarber-demo",
+    storageBucket: "mdkbarber-demo.appspot.com",
+    messagingSenderId: "123456789",
+    appId: "1:123456789:web:abc123def456"
+};
+
+// Inicializar Firebase
+let database;
+let useFirebase = false;
+
+try {
+    firebase.initializeApp(firebaseConfig);
+    database = firebase.database();
+    useFirebase = true;
+    console.log('✅ Firebase conectado - Dados sincronizados em tempo real');
+} catch (error) {
+    console.warn('⚠️ Firebase não configurado - Usando localStorage local');
+    console.log('📖 Veja instruções no final do arquivo scripty.js');
+    useFirebase = false;
+}
+
+// ───────────────────────────────────────────────────────────────────────────
+// FUNÇÕES DE ARMAZENAMENTO (FIREBASE OU LOCALSTORAGE)
+// ───────────────────────────────────────────────────────────────────────────
+
+// Salvar dados (Firebase ou localStorage)
+async function salvarDados(chave, dados) {
+    if (useFirebase) {
+        try {
+            await database.ref(chave).set(dados);
+            console.log(`✅ ${chave} salvo no Firebase`);
+        } catch (error) {
+            console.error(`❌ Erro ao salvar ${chave}:`, error);
+            // Fallback para localStorage
+            localStorage.setItem(chave, JSON.stringify(dados));
+        }
+    } else {
+        localStorage.setItem(chave, JSON.stringify(dados));
+    }
+}
+
+// Carregar dados (Firebase ou localStorage)
+async function carregarDados(chave, padrao = null) {
+    if (useFirebase) {
+        try {
+            const snapshot = await database.ref(chave).once('value');
+            const dados = snapshot.val();
+            return dados !== null ? dados : padrao;
+        } catch (error) {
+            console.error(`❌ Erro ao carregar ${chave}:`, error);
+            // Fallback para localStorage
+            const local = localStorage.getItem(chave);
+            return local ? JSON.parse(local) : padrao;
+        }
+    } else {
+        const local = localStorage.getItem(chave);
+        return local ? JSON.parse(local) : padrao;
+    }
+}
+
+// Observar mudanças em tempo real (apenas Firebase)
+function observarMudancas(chave, callback) {
+    if (useFirebase) {
+        database.ref(chave).on('value', (snapshot) => {
+            const dados = snapshot.val();
+            if (dados !== null) {
+                callback(dados);
+            }
+        });
+    }
+}
 
 // ───────────────────────────────────────────────────────────────────────────
 // CONFIGURAÇÃO DE HORÁRIOS DISPONÍVEIS
@@ -348,21 +430,56 @@ window.onclick = function(event) {
 }
 
 
-// Menu Mobile Toggle
+// ───────────────────────────────────────────────────────────────────────────
+// FUNÇÃO: toggleMenu
+// ───────────────────────────────────────────────────────────────────────────
+// Abre/fecha o menu mobile (hambúrguer)
+// Adiciona/remove classe 'active' no nav
+// ───────────────────────────────────────────────────────────────────────────
 function toggleMenu() {
     const nav = document.getElementById('nav');
     nav.classList.toggle('active');
+    
+    // Previne scroll do body quando menu está aberto
+    if (nav.classList.contains('active')) {
+        document.body.style.overflow = 'hidden';
+    } else {
+        document.body.style.overflow = '';
+    }
 }
 
-// Fechar menu ao clicar em um link
+// ───────────────────────────────────────────────────────────────────────────
+// FECHAR MENU AO CLICAR EM UM LINK (MOBILE)
+// ───────────────────────────────────────────────────────────────────────────
 document.querySelectorAll('.nav-link').forEach(link => {
     link.addEventListener('click', () => {
         const nav = document.getElementById('nav');
         nav.classList.remove('active');
+        document.body.style.overflow = '';
     });
 });
 
-// Header scroll effect
+// ───────────────────────────────────────────────────────────────────────────
+// FECHAR MENU AO CLICAR FORA (MOBILE)
+// ───────────────────────────────────────────────────────────────────────────
+document.addEventListener('click', (e) => {
+    const nav = document.getElementById('nav');
+    const menuBtn = document.querySelector('.mobile-menu');
+    
+    if (nav.classList.contains('active') && 
+        !nav.contains(e.target) && 
+        !menuBtn.contains(e.target)) {
+        nav.classList.remove('active');
+        document.body.style.overflow = '';
+    }
+});
+
+// ───────────────────────────────────────────────────────────────────────────
+// EFEITO DE SCROLL NO HEADER
+// ───────────────────────────────────────────────────────────────────────────
+// Adiciona classe 'scrolled' ao header quando rola a página
+// Muda o estilo do header (padding menor e sombra)
+// ───────────────────────────────────────────────────────────────────────────
 window.addEventListener('scroll', () => {
     const header = document.getElementById('header');
     if (window.scrollY > 100) {
@@ -372,7 +489,11 @@ window.addEventListener('scroll', () => {
     }
 });
 
-// Máscara de telefone
+// ───────────────────────────────────────────────────────────────────────────
+// MÁSCARA DE TELEFONE (FORMATO BRASILEIRO)
+// ───────────────────────────────────────────────────────────────────────────
+// Formata automaticamente: (00) 00000-0000
+// ───────────────────────────────────────────────────────────────────────────
 document.getElementById('telefone').addEventListener('input', function(e) {
     let value = e.target.value.replace(/\D/g, '');
     if (value.length <= 11) {
@@ -380,6 +501,52 @@ document.getElementById('telefone').addEventListener('input', function(e) {
         value = value.replace(/(\d)(\d{4})$/, '$1-$2');
     }
     e.target.value = value;
+});
+
+// ───────────────────────────────────────────────────────────────────────────
+// DETECÇÃO DE DISPOSITIVO MÓVEL
+// ───────────────────────────────────────────────────────────────────────────
+// Detecta se está em dispositivo móvel para ajustes específicos
+// ───────────────────────────────────────────────────────────────────────────
+const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+
+// Ajusta comportamento de hover em mobile
+if (isMobile) {
+    document.body.classList.add('mobile-device');
+}
+
+// ───────────────────────────────────────────────────────────────────────────
+// PREVINE ZOOM DUPLO-TOQUE EM IOS
+// ───────────────────────────────────────────────────────────────────────────
+let lastTouchEnd = 0;
+document.addEventListener('touchend', function(event) {
+    const now = Date.now();
+    if (now - lastTouchEnd <= 300) {
+        event.preventDefault();
+    }
+    lastTouchEnd = now;
+}, false);
+
+// ───────────────────────────────────────────────────────────────────────────
+// SCROLL SUAVE PARA ÂNCORAS
+// ───────────────────────────────────────────────────────────────────────────
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+        const href = this.getAttribute('href');
+        if (href !== '#' && href !== '') {
+            e.preventDefault();
+            const target = document.querySelector(href);
+            if (target) {
+                const headerHeight = document.getElementById('header').offsetHeight;
+                const targetPosition = target.offsetTop - headerHeight - 20;
+                
+                window.scrollTo({
+                    top: targetPosition,
+                    behavior: 'smooth'
+                });
+            }
+        }
+    });
 });
 
 
@@ -412,7 +579,7 @@ let adminLogado = localStorage.getItem('adminLogado') === 'true';
 // DADOS DE SERVIÇOS DISPONÍVEIS
 // ───────────────────────────────────────────────────────────────────────────
 // Array com todos os serviços da barbearia
-// Carregado do localStorage ou usa valores padrão
+// Carregado do Firebase (visível para todos) ou localStorage (local)
 // 
 // Estrutura de cada serviço:
 // {
@@ -426,135 +593,186 @@ let adminLogado = localStorage.getItem('adminLogado') === 'true';
 //   destaque: boolean (true = "Mais Popular")
 // }
 // ───────────────────────────────────────────────────────────────────────────
-let servicosDisponiveis = JSON.parse(localStorage.getItem('servicosDisponiveis')) || [
-    {
-        id: 1,
-        nome: 'Corte Executivo',
-        preco: 50,
-        duracao: 40,
-        icone: 'fa-cut',
-        descricao: 'Corte profissional com acabamento impecável e finalização premium',
-        inclusos: ['Lavagem', 'Corte personalizado', 'Finalização']
-    },
-    {
-        id: 2,
-        nome: 'Barba Terapêutica',
-        preco: 40,
-        duracao: 30,
-        icone: 'fa-user-tie',
-        descricao: 'Tratamento completo com toalha quente e produtos premium',
-        inclusos: ['Toalha quente', 'Desenho preciso', 'Hidratação']
-    },
-    {
-        id: 3,
-        nome: 'Combo Premium',
-        preco: 90,
-        duracao: 70,
-        icone: 'fa-crown',
-        descricao: 'Experiência completa: corte + barba com tratamento VIP',
-        inclusos: ['Tudo do corte', 'Tudo da barba', 'Massagem relaxante', 'Bebida cortesia'],
-        destaque: true
-    },
-    {
-        id: 4,
-        nome: 'Hidratação Capilar',
-        preco: 30,
-        duracao: 25,
-        icone: 'fa-spa',
-        descricao: 'Tratamento profundo para cabelos saudáveis e brilhantes',
-        inclusos: ['Produtos premium', 'Massagem capilar', 'Finalização']
-    }
-];
+let servicosDisponiveis = [];
 
 // ───────────────────────────────────────────────────────────────────────────
 // DADOS DE PROMOÇÕES ATIVAS
 // ───────────────────────────────────────────────────────────────────────────
-// Array com todas as promoções criadas
-// Carregado do localStorage ou array vazio
-// 
-// Estrutura de cada promoção:
-// {
-//   id: timestamp único,
-//   titulo: 'Título da Promoção',
-//   desconto: percentual numérico,
-//   cor: '#hexadecimal' (cor do badge),
-//   inicio: 'YYYY-MM-DD' (data início),
-//   fim: 'YYYY-MM-DD' (data fim),
-//   descricao: 'Texto descritivo',
-//   ativa: boolean (true = ativada)
-// }
-// ───────────────────────────────────────────────────────────────────────────
-let promocoesAtivas = JSON.parse(localStorage.getItem('promocoesAtivas')) || [];
+let promocoesAtivas = [];
 
 // ───────────────────────────────────────────────────────────────────────────
 // DADOS DA GALERIA DE FOTOS
 // ───────────────────────────────────────────────────────────────────────────
-// Array com todas as fotos da galeria
-// Carregado do localStorage ou usa fotos padrão
-// 
-// Estrutura de cada foto:
-// {
-//   id: timestamp único,
-//   url: 'data:image/jpeg;base64,...' ou URL externa,
-//   titulo: 'Nome do Corte',
-//   descricao: 'Descrição do estilo',
-//   tag: 'Popular' | 'Premium' | 'Executivo' | etc
-// }
-// ───────────────────────────────────────────────────────────────────────────
-let galeriaFotos = JSON.parse(localStorage.getItem('galeriaFotos')) || [
-    {
-        id: 1,
-        url: 'https://images.unsplash.com/photo-1622286342621-4bd786c2447c?w=600',
-        titulo: 'Degradê Clássico',
-        descricao: 'Estilo moderno e versátil',
-        tag: 'Popular'
-    },
-    {
-        id: 2,
-        url: 'https://images.unsplash.com/photo-1605497788044-5a32c7078486?w=600',
-        titulo: 'Barba Desenhada',
-        descricao: 'Precisão e elegância',
-        tag: 'Premium'
-    },
-    {
-        id: 3,
-        url: 'https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=600',
-        titulo: 'Corte Social',
-        descricao: 'Para o homem executivo',
-        tag: 'Executivo'
-    },
-    {
-        id: 4,
-        url: 'https://images.unsplash.com/photo-1599351431202-1e0f0137899a?w=600',
-        titulo: 'Platinado',
-        descricao: 'Ousadia e estilo',
-        tag: 'Ousado'
-    },
-    {
-        id: 5,
-        url: 'https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=600',
-        titulo: 'Undercut',
-        descricao: 'Moderno e marcante',
-        tag: 'Moderno'
-    },
-    {
-        id: 6,
-        url: 'https://images.unsplash.com/photo-1621607512214-68297480165e?w=600',
-        titulo: 'Combo Premium',
-        descricao: 'Corte + Barba completo',
-        tag: 'Combo'
-    }
-];
+let galeriaFotos = [];
 
-// Carregar galeria ao iniciar
-document.addEventListener('DOMContentLoaded', function() {
+// ───────────────────────────────────────────────────────────────────────────
+// INICIALIZAÇÃO - CARREGAR DADOS DO FIREBASE/LOCALSTORAGE
+// ───────────────────────────────────────────────────────────────────────────
+async function inicializarDados() {
+    // Configurar data mínima (hoje) no campo de agendamento
+    const inputData = document.getElementById('data');
+    if (inputData) {
+        const hoje = new Date().toISOString().split('T')[0];
+        inputData.min = hoje;
+        
+        // Listener para mudança de data
+        inputData.addEventListener('change', function() {
+            carregarHorarios(this.value);
+        });
+    }
+    
+    // Dados padrão caso não existam no banco
+    const servicosPadrao = [
+        {
+            id: 1,
+            nome: 'Corte Executivo',
+            preco: 50,
+            duracao: 40,
+            icone: 'fa-cut',
+            descricao: 'Corte profissional com acabamento impecável e finalização premium',
+            inclusos: ['Lavagem', 'Corte personalizado', 'Finalização']
+        },
+        {
+            id: 2,
+            nome: 'Barba Terapêutica',
+            preco: 40,
+            duracao: 30,
+            icone: 'fa-user-tie',
+            descricao: 'Tratamento completo com toalha quente e produtos premium',
+            inclusos: ['Toalha quente', 'Desenho preciso', 'Hidratação']
+        },
+        {
+            id: 3,
+            nome: 'Combo Premium',
+            preco: 90,
+            duracao: 70,
+            icone: 'fa-crown',
+            descricao: 'Experiência completa: corte + barba com tratamento VIP',
+            inclusos: ['Tudo do corte', 'Tudo da barba', 'Massagem relaxante', 'Bebida cortesia'],
+            destaque: true
+        },
+        {
+            id: 4,
+            nome: 'Hidratação Capilar',
+            preco: 30,
+            duracao: 25,
+            icone: 'fa-spa',
+            descricao: 'Tratamento profundo para cabelos saudáveis e brilhantes',
+            inclusos: ['Produtos premium', 'Massagem capilar', 'Finalização']
+        }
+    ];
+
+    const galeriasPadrao = [
+        {
+            id: 1,
+            url: 'https://images.unsplash.com/photo-1622286342621-4bd786c2447c?w=600',
+            titulo: 'Degradê Clássico',
+            descricao: 'Estilo moderno e versátil',
+            tag: 'Popular'
+        },
+        {
+            id: 2,
+            url: 'https://images.unsplash.com/photo-1605497788044-5a32c7078486?w=600',
+            titulo: 'Barba Desenhada',
+            descricao: 'Precisão e elegância',
+            tag: 'Premium'
+        },
+        {
+            id: 3,
+            url: 'https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=600',
+            titulo: 'Corte Social',
+            descricao: 'Para o homem executivo',
+            tag: 'Executivo'
+        },
+        {
+            id: 4,
+            url: 'https://images.unsplash.com/photo-1599351431202-1e0f0137899a?w=600',
+            titulo: 'Platinado',
+            descricao: 'Ousadia e estilo',
+            tag: 'Ousado'
+        },
+        {
+            id: 5,
+            url: 'https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=600',
+            titulo: 'Undercut',
+            descricao: 'Moderno e marcante',
+            tag: 'Moderno'
+        },
+        {
+            id: 6,
+            url: 'https://images.unsplash.com/photo-1621607512214-68297480165e?w=600',
+            titulo: 'Combo Premium',
+            descricao: 'Corte + Barba completo',
+            tag: 'Combo'
+        }
+    ];
+
+    const localizacaoPadrao = {
+        rua: 'Rua Exemplo, 123',
+        bairro: 'Centro',
+        cidade: 'Teresina',
+        estado: 'PI',
+        cep: '64000-000',
+        linkMaps: 'https://maps.google.com/?q=Teresina,PI',
+        embedMapa: '<iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3973.7426573406844!2d-42.80584492503856!3d-5.092946951839934!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x78e3983d7c3b3f7%3A0x3e5b3e3e3e3e3e3e!2sTeresina%2C%20PI!5e0!3m2!1spt-BR!2sbr!4v1234567890123!5m2!1spt-BR!2sbr" width="100%" height="100%" style="border:0; border-radius: 15px;" allowfullscreen="" loading="lazy"></iframe>'
+    };
+
+    // Carregar dados
+    servicosDisponiveis = await carregarDados('servicosDisponiveis', servicosPadrao);
+    promocoesAtivas = await carregarDados('promocoesAtivas', []);
+    galeriaFotos = await carregarDados('galeriaFotos', galeriasPadrao);
+    dadosLocalizacao = await carregarDados('dadosLocalizacao', localizacaoPadrao);
+
+    // Observar mudanças em tempo real (apenas se Firebase estiver ativo)
+    if (useFirebase) {
+        observarMudancas('servicosDisponiveis', (dados) => {
+            servicosDisponiveis = dados;
+            carregarServicos();
+            atualizarSelectServicos();
+        });
+
+        observarMudancas('galeriaFotos', (dados) => {
+            galeriaFotos = dados;
+            carregarGaleria();
+        });
+
+        observarMudancas('promocoesAtivas', (dados) => {
+            promocoesAtivas = dados;
+            verificarPromocoes();
+        });
+
+        observarMudancas('dadosLocalizacao', (dados) => {
+            dadosLocalizacao = dados;
+            carregarLocalizacao();
+        });
+    }
+
+    // Carregar interface
     carregarGaleria();
     carregarServicos();
     verificarPromocoes();
-    if (adminLogado) {
-        mostrarAreaAdmin();
+    carregarLocalizacao();
+    
+    // Configurar listeners adicionais
+    const embedMapa = document.getElementById('embedMapa');
+    if (embedMapa) {
+        embedMapa.addEventListener('input', atualizarPreviewLocalizacao);
     }
-});
+    
+    const cepInput = document.getElementById('enderecoCep');
+    if (cepInput) {
+        cepInput.addEventListener('input', function(e) {
+            let value = e.target.value.replace(/\D/g, '');
+            if (value.length <= 8) {
+                value = value.replace(/^(\d{5})(\d)/, '$1-$2');
+            }
+            e.target.value = value;
+        });
+    }
+}
+
+// Chamar inicialização quando página carregar
+document.addEventListener('DOMContentLoaded', inicializarDados);
 
 // Abrir painel admin
 function abrirPainelAdmin() {
@@ -597,6 +815,7 @@ function mostrarAreaAdmin() {
     carregarServicosAdmin();
     carregarPromocoesAdmin();
     carregarAgendamentosAdmin();
+    carregarLocalizacao(); // Carregar dados de localização no formulário
 }
 
 // Logout admin
@@ -645,7 +864,7 @@ function previewFoto(event) {
 }
 
 // Adicionar foto
-function adicionarFoto(event) {
+async function adicionarFoto(event) {
     event.preventDefault();
     
     const fileInput = document.getElementById('inputFoto');
@@ -659,7 +878,7 @@ function adicionarFoto(event) {
     }
     
     const reader = new FileReader();
-    reader.onload = function(e) {
+    reader.onload = async function(e) {
         const novaFoto = {
             id: Date.now(),
             url: e.target.result,
@@ -669,7 +888,7 @@ function adicionarFoto(event) {
         };
         
         galeriaFotos.push(novaFoto);
-        salvarGaleria();
+        await salvarGaleria();
         carregarGaleria();
         carregarFotosAdmin();
         
@@ -684,19 +903,19 @@ function adicionarFoto(event) {
 }
 
 // Remover foto
-function removerFoto(id) {
+async function removerFoto(id) {
     if (confirm('Tem certeza que deseja remover esta foto?')) {
         galeriaFotos = galeriaFotos.filter(foto => foto.id !== id);
-        salvarGaleria();
+        await salvarGaleria();
         carregarGaleria();
         carregarFotosAdmin();
         alert('✅ Foto removida com sucesso!');
     }
 }
 
-// Salvar galeria no localStorage
-function salvarGaleria() {
-    localStorage.setItem('galeriaFotos', JSON.stringify(galeriaFotos));
+// Salvar galeria (Firebase ou localStorage)
+async function salvarGaleria() {
+    await salvarDados('galeriaFotos', galeriaFotos);
 }
 
 // Carregar galeria no site
@@ -810,7 +1029,7 @@ function liberarHorario(data, horario) {
 // ===== GERENCIAMENTO DE SERVIÇOS =====
 
 // Adicionar novo serviço
-function adicionarServico(event) {
+async function adicionarServico(event) {
     event.preventDefault();
     
     const nome = document.getElementById('nomeServico').value;
@@ -832,7 +1051,7 @@ function adicionarServico(event) {
     };
     
     servicosDisponiveis.push(novoServico);
-    salvarServicos();
+    await salvarServicos();
     carregarServicos();
     carregarServicosAdmin();
     atualizarSelectServicos();
@@ -842,14 +1061,14 @@ function adicionarServico(event) {
 }
 
 // Editar serviço
-function editarServico(id) {
+async function editarServico(id) {
     const servico = servicosDisponiveis.find(s => s.id === id);
     if (!servico) return;
     
     const novoPreco = prompt(`Novo preço para "${servico.nome}":`, servico.preco);
     if (novoPreco !== null && !isNaN(novoPreco) && novoPreco > 0) {
         servico.preco = parseFloat(novoPreco);
-        salvarServicos();
+        await salvarServicos();
         carregarServicos();
         carregarServicosAdmin();
         atualizarSelectServicos();
@@ -858,11 +1077,11 @@ function editarServico(id) {
 }
 
 // Remover serviço
-function removerServico(id) {
+async function removerServico(id) {
     const servico = servicosDisponiveis.find(s => s.id === id);
     if (confirm(`Tem certeza que deseja remover "${servico.nome}"?`)) {
         servicosDisponiveis = servicosDisponiveis.filter(s => s.id !== id);
-        salvarServicos();
+        await salvarServicos();
         carregarServicos();
         carregarServicosAdmin();
         atualizarSelectServicos();
@@ -871,23 +1090,23 @@ function removerServico(id) {
 }
 
 // Destacar serviço
-function destacarServico(id) {
+async function destacarServico(id) {
     // Remove destaque de todos
     servicosDisponiveis.forEach(s => s.destaque = false);
     // Adiciona destaque ao selecionado
     const servico = servicosDisponiveis.find(s => s.id === id);
     if (servico) {
         servico.destaque = true;
-        salvarServicos();
+        await salvarServicos();
         carregarServicos();
         carregarServicosAdmin();
         alert('✅ Serviço destacado com sucesso!');
     }
 }
 
-// Salvar serviços
-function salvarServicos() {
-    localStorage.setItem('servicosDisponiveis', JSON.stringify(servicosDisponiveis));
+// Salvar serviços (Firebase ou localStorage)
+async function salvarServicos() {
+    await salvarDados('servicosDisponiveis', servicosDisponiveis);
 }
 
 // Carregar serviços no site
@@ -992,7 +1211,7 @@ function atualizarSelectServicos() {
 // ===== GERENCIAMENTO DE PROMOÇÕES =====
 
 // Adicionar nova promoção
-function adicionarPromocao(event) {
+async function adicionarPromocao(event) {
     event.preventDefault();
     
     const titulo = document.getElementById('tituloPromocao').value;
@@ -1015,7 +1234,7 @@ function adicionarPromocao(event) {
     };
     
     promocoesAtivas.push(novaPromocao);
-    salvarPromocoes();
+    await salvarPromocoes();
     verificarPromocoes();
     carregarPromocoesAdmin();
     
@@ -1024,30 +1243,30 @@ function adicionarPromocao(event) {
 }
 
 // Ativar/Desativar promoção
-function togglePromocao(id) {
+async function togglePromocao(id) {
     const promocao = promocoesAtivas.find(p => p.id === id);
     if (promocao) {
         promocao.ativa = !promocao.ativa;
-        salvarPromocoes();
+        await salvarPromocoes();
         verificarPromocoes();
         carregarPromocoesAdmin();
     }
 }
 
 // Remover promoção
-function removerPromocao(id) {
+async function removerPromocao(id) {
     if (confirm('Tem certeza que deseja remover esta promoção?')) {
         promocoesAtivas = promocoesAtivas.filter(p => p.id !== id);
-        salvarPromocoes();
+        await salvarPromocoes();
         verificarPromocoes();
         carregarPromocoesAdmin();
         alert('✅ Promoção removida com sucesso!');
     }
 }
 
-// Salvar promoções
-function salvarPromocoes() {
-    localStorage.setItem('promocoesAtivas', JSON.stringify(promocoesAtivas));
+// Salvar promoções (Firebase ou localStorage)
+async function salvarPromocoes() {
+    await salvarDados('promocoesAtivas', promocoesAtivas);
 }
 
 // Verificar e exibir promoções ativas
@@ -1120,8 +1339,12 @@ function carregarPromocoesAdmin() {
 
 // ===== GERENCIAMENTO DE LOCALIZAÇÃO =====
 
-// Dados de localização
-let dadosLocalizacao = JSON.parse(localStorage.getItem('dadosLocalizacao')) || {
+// ───────────────────────────────────────────────────────────────────────────
+// DADOS DE LOCALIZAÇÃO
+// ───────────────────────────────────────────────────────────────────────────
+// DADOS DE LOCALIZAÇÃO
+// ───────────────────────────────────────────────────────────────────────────
+let dadosLocalizacao = {
     rua: 'Rua Exemplo, 123',
     bairro: 'Centro',
     cidade: 'Teresina',
@@ -1131,13 +1354,12 @@ let dadosLocalizacao = JSON.parse(localStorage.getItem('dadosLocalizacao')) || {
     embedMapa: '<iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3973.7426573406844!2d-42.80584492503856!3d-5.092946951839934!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x78e3983d7c3b3f7%3A0x3e5b3e3e3e3e3e3e!2sTeresina%2C%20PI!5e0!3m2!1spt-BR!2sbr!4v1234567890123!5m2!1spt-BR!2sbr" width="100%" height="100%" style="border:0; border-radius: 15px;" allowfullscreen="" loading="lazy"></iframe>'
 };
 
-// Carregar localização ao iniciar
-document.addEventListener('DOMContentLoaded', function() {
-    carregarLocalizacao();
-});
-
-// Salvar localização
-function salvarLocalizacao(event) {
+// ───────────────────────────────────────────────────────────────────────────
+// FUNÇÃO: salvarLocalizacao
+// ───────────────────────────────────────────────────────────────────────────
+// Salva dados de endereço no Firebase (visível para todos)
+// ───────────────────────────────────────────────────────────────────────────
+async function salvarLocalizacao(event) {
     event.preventDefault();
     
     dadosLocalizacao = {
@@ -1150,11 +1372,11 @@ function salvarLocalizacao(event) {
         embedMapa: document.getElementById('embedMapa').value
     };
     
-    localStorage.setItem('dadosLocalizacao', JSON.stringify(dadosLocalizacao));
+    await salvarDados('dadosLocalizacao', dadosLocalizacao);
     carregarLocalizacao();
     atualizarPreviewLocalizacao();
     
-    alert('✅ Localização atualizada com sucesso!');
+    alert('✅ Localização atualizada com sucesso! Todos os visitantes verão a mudança.');
 }
 
 // Carregar localização no site
@@ -1172,23 +1394,35 @@ function carregarLocalizacao() {
     }
     
     if (googleMaps && dadosLocalizacao.embedMapa) {
-        // Extrair o src do iframe
-        const srcMatch = dadosLocalizacao.embedMapa.match(/src="([^"]+)"/);
+        let mapaSrc = '';
+        
+        // Tentar extrair o src do iframe
+        const srcMatch = dadosLocalizacao.embedMapa.match(/src=["']([^"']+)["']/);
         if (srcMatch && srcMatch[1]) {
-            googleMaps.src = srcMatch[1];
+            mapaSrc = srcMatch[1];
+        } else if (dadosLocalizacao.embedMapa.includes('google.com/maps')) {
+            // Se for uma URL direta do Google Maps
+            mapaSrc = dadosLocalizacao.embedMapa;
+        }
+        
+        if (mapaSrc) {
+            googleMaps.src = mapaSrc;
+            console.log('✅ Mapa carregado:', mapaSrc);
+        } else {
+            console.warn('⚠️ Não foi possível extrair URL do mapa. Verifique o código embed.');
         }
     }
     
     // Carregar no formulário admin se existir
     const enderecoRua = document.getElementById('enderecoRua');
     if (enderecoRua) {
-        document.getElementById('enderecoRua').value = dadosLocalizacao.rua;
-        document.getElementById('enderecoBairro').value = dadosLocalizacao.bairro;
-        document.getElementById('enderecoCidade').value = dadosLocalizacao.cidade;
-        document.getElementById('enderecoEstado').value = dadosLocalizacao.estado;
-        document.getElementById('enderecoCep').value = dadosLocalizacao.cep;
-        document.getElementById('linkGoogleMaps').value = dadosLocalizacao.linkMaps;
-        document.getElementById('embedMapa').value = dadosLocalizacao.embedMapa;
+        document.getElementById('enderecoRua').value = dadosLocalizacao.rua || '';
+        document.getElementById('enderecoBairro').value = dadosLocalizacao.bairro || '';
+        document.getElementById('enderecoCidade').value = dadosLocalizacao.cidade || '';
+        document.getElementById('enderecoEstado').value = dadosLocalizacao.estado || '';
+        document.getElementById('enderecoCep').value = dadosLocalizacao.cep || '';
+        document.getElementById('linkGoogleMaps').value = dadosLocalizacao.linkMaps || '';
+        document.getElementById('embedMapa').value = dadosLocalizacao.embedMapa || '';
         atualizarPreviewLocalizacao();
     }
 }
@@ -1197,11 +1431,50 @@ function carregarLocalizacao() {
 function atualizarPreviewLocalizacao() {
     const preview = document.getElementById('previewEndereco');
     if (preview) {
-        preview.innerHTML = `
+        const embedMapa = document.getElementById('embedMapa');
+        let previewHTML = `
             <strong>Endereço:</strong><br>
             ${dadosLocalizacao.rua} - ${dadosLocalizacao.bairro}<br>
             ${dadosLocalizacao.cidade} - ${dadosLocalizacao.estado}, ${dadosLocalizacao.cep}
         `;
+        
+        // Adicionar preview do mapa se houver código embed
+        if (embedMapa && embedMapa.value) {
+            const srcMatch = embedMapa.value.match(/src=["']([^"']+)["']/);
+            if (srcMatch && srcMatch[1]) {
+                previewHTML += `
+                    <br><br>
+                    <strong>Preview do Mapa:</strong><br>
+                    <div style="margin-top: 10px; border-radius: 10px; overflow: hidden;">
+                        <iframe src="${srcMatch[1]}" width="100%" height="200" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                    </div>
+                    <small style="color: #4caf50; display: block; margin-top: 5px;">
+                        <i class="fas fa-check-circle"></i> Código embed válido!
+                    </small>
+                `;
+            } else if (embedMapa.value.includes('google.com/maps')) {
+                // Se for URL direta
+                previewHTML += `
+                    <br><br>
+                    <strong>Preview do Mapa:</strong><br>
+                    <div style="margin-top: 10px; border-radius: 10px; overflow: hidden;">
+                        <iframe src="${embedMapa.value}" width="100%" height="200" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                    </div>
+                    <small style="color: #4caf50; display: block; margin-top: 5px;">
+                        <i class="fas fa-check-circle"></i> URL do mapa válida!
+                    </small>
+                `;
+            } else {
+                previewHTML += `
+                    <br><br>
+                    <small style="color: #ff9800; display: block; margin-top: 10px;">
+                        <i class="fas fa-exclamation-triangle"></i> Código embed inválido. Verifique se copiou corretamente do Google Maps.
+                    </small>
+                `;
+            }
+        }
+        
+        preview.innerHTML = previewHTML;
     }
 }
 
@@ -1210,16 +1483,53 @@ function abrirNoMaps() {
     window.open(dadosLocalizacao.linkMaps, '_blank');
 }
 
-// Máscara de CEP
-document.addEventListener('DOMContentLoaded', function() {
-    const cepInput = document.getElementById('enderecoCep');
-    if (cepInput) {
-        cepInput.addEventListener('input', function(e) {
-            let value = e.target.value.replace(/\D/g, '');
-            if (value.length <= 8) {
-                value = value.replace(/^(\d{5})(\d)/, '$1-$2');
-            }
-            e.target.value = value;
-        });
-    }
-});
+
+// ═══════════════════════════════════════════════════════════════════════════
+// INSTRUÇÕES DE CONFIGURAÇÃO DO FIREBASE
+// ═══════════════════════════════════════════════════════════════════════════
+// 
+// O Firebase permite que alterações do admin sejam vistas por TODOS os visitantes!
+// 
+// PASSO A PASSO RÁPIDO:
+// ───────────────────────────────────────────────────────────────────────────
+// 
+// 1. Acesse: https://firebase.google.com
+// 2. Crie um projeto (ex: "mdkbarber")
+// 3. Ative "Realtime Database" em modo de teste
+// 4. Vá em Configurações → Seus aplicativos → Web (</>)
+// 5. Copie as credenciais (firebaseConfig)
+// 6. Cole no início deste arquivo (linha ~20)
+// 7. Salve e teste!
+// 
+// GUIA COMPLETO: Veja o arquivo CONFIGURAR-FIREBASE.md
+// 
+// ═══════════════════════════════════════════════════════════════════════════
+// BENEFÍCIOS DO FIREBASE:
+// ═══════════════════════════════════════════════════════════════════════════
+// 
+// ✅ Admin altera localização → TODOS veem a mudança
+// ✅ Admin adiciona serviço → Aparece para TODOS
+// ✅ Admin cria promoção → Banner aparece para TODOS
+// ✅ Sincronização em tempo real (sem recarregar página)
+// ✅ 100% gratuito para pequenos projetos
+// ✅ Sem necessidade de servidor próprio
+// 
+// ═══════════════════════════════════════════════════════════════════════════
+// SEM FIREBASE (ATUAL):
+// ═══════════════════════════════════════════════════════════════════════════
+// 
+// ❌ Dados salvos apenas no navegador do admin
+// ❌ Visitantes não veem alterações
+// ❌ Cada navegador tem seus próprios dados
+// ❌ Sem sincronização
+// 
+// ═══════════════════════════════════════════════════════════════════════════
+// COM FIREBASE (RECOMENDADO):
+// ═══════════════════════════════════════════════════════════════════════════
+// 
+// ✅ Dados salvos na nuvem (Google)
+// ✅ Todos veem as mesmas informações
+// ✅ Alterações instantâneas
+// ✅ Sincronização automática
+// 
+// ═══════════════════════════════════════════════════════════════════════════

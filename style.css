@@ -1334,22 +1334,97 @@ nav {
     color: #ff6b6b;
 }
 
-/* ===== RESPONSIVO ===== */
-@media (max-width: 1024px) {
-    .hero-title {
-        font-size: 56px;
+/* ═══════════════════════════════════════════════════════════════════════════
+   RESPONSIVO - ADAPTAÇÃO PARA DIFERENTES TAMANHOS DE TELA
+   ═══════════════════════════════════════════════════════════════════════════
+   Breakpoints:
+   - 1200px: Tablets landscape e telas médias
+   - 1024px: Tablets portrait
+   - 768px: Mobile landscape e tablets pequenos
+   - 480px: Mobile portrait
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* ───────────────────────────────────────────────────────────────────────────
+   TELAS MÉDIAS (até 1200px) - Tablets Landscape
+   ─────────────────────────────────────────────────────────────────────────── */
+@media (max-width: 1200px) {
+    .container-header {
+        padding: 0 30px;
     }
     
-    .sobre-content {
-        grid-template-columns: 1fr;
+    .hero-title {
+        font-size: 60px;
+    }
+    
+    .section-title {
+        font-size: 42px;
     }
     
     .galeria-grid {
         grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+    }
+    
+    .servicos-grid {
+        grid-template-columns: repeat(2, 1fr);
     }
 }
 
+/* ───────────────────────────────────────────────────────────────────────────
+   TABLETS (até 1024px)
+   ─────────────────────────────────────────────────────────────────────────── */
+@media (max-width: 1024px) {
+    /* Hero Section */
+    .hero-title {
+        font-size: 56px;
+    }
+    
+    .hero-subtitle {
+        font-size: 18px;
+    }
+    
+    .hero-stats {
+        gap: 40px;
+    }
+    
+    /* Sobre Section */
+    .sobre-content {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+    
+    .sobre-image {
+        order: -1; /* Imagem aparece primeiro no mobile */
+    }
+    
+    .sobre-image img {
+        height: 400px;
+    }
+    
+    /* Localização */
+    .localizacao-content {
+        grid-template-columns: 1fr;
+    }
+    
+    .mapa-container {
+        height: 450px;
+    }
+    
+    /* Admin Panel */
+    .modal-admin-content {
+        width: 95%;
+    }
+    
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ───────────────────────────────────────────────────────────────────────────
+   MOBILE LANDSCAPE E TABLETS PEQUENOS (até 768px)
+   ─────────────────────────────────────────────────────────────────────────── */
 @media (max-width: 768px) {
+    /* Header - Menu Mobile */
     .container-header {
         padding: 0 20px;
     }
@@ -1365,26 +1440,58 @@ nav {
         gap: 20px;
         transition: left 0.3s ease;
         border-top: 2px solid var(--primary-gold);
+        box-shadow: 0 10px 30px rgba(0,0,0,0.5);
     }
     
     nav.active {
         left: 0;
     }
     
+    .nav-link {
+        width: 100%;
+        padding: 15px;
+        justify-content: center;
+        font-size: 18px;
+        border-bottom: 1px solid rgba(201, 162, 39, 0.2);
+    }
+    
+    .btn-agendar-nav {
+        border-radius: 10px;
+    }
+    
     .mobile-menu {
         display: block;
     }
     
+    /* Hero Section */
+    .hero {
+        height: auto;
+        min-height: 100vh;
+        padding: 120px 20px 60px;
+    }
+    
     .hero-title {
         font-size: 42px;
+        line-height: 1.2;
     }
     
     .hero-subtitle {
         font-size: 16px;
+        margin-bottom: 30px;
     }
     
     .hero-buttons {
         flex-direction: column;
+        width: 100%;
+        max-width: 400px;
+        margin: 0 auto 40px;
+    }
+    
+    .btn-primary, .btn-secondary {
+        width: 100%;
+        justify-content: center;
+        padding: 18px 30px;
+        font-size: 16px;
     }
     
     .hero-stats {
@@ -1392,40 +1499,167 @@ nav {
         gap: 30px;
     }
     
+    .stat-item {
+        width: 100%;
+        padding: 20px;
+        background: rgba(0,0,0,0.5);
+        border-radius: 10px;
+    }
+    
+    /* Seções Gerais */
+    .section {
+        padding: 60px 20px;
+    }
+    
     .section-title {
         font-size: 36px;
     }
     
+    .section-subtitle {
+        font-size: 16px;
+    }
+    
+    /* Sobre */
+    .sobre-features {
+        grid-template-columns: 1fr;
+    }
+    
+    .sobre-image img {
+        height: 300px;
+    }
+    
+    .sobre-badge-float {
+        bottom: 15px;
+        right: 15px;
+        padding: 15px 20px;
+        font-size: 14px;
+    }
+    
+    /* Galeria */
     .galeria-grid {
         grid-template-columns: 1fr;
+        gap: 20px;
     }
     
+    .galeria-item {
+        height: 350px;
+    }
+    
+    /* Serviços */
     .servicos-grid {
         grid-template-columns: 1fr;
+        gap: 20px;
     }
     
+    .servico-card {
+        padding: 30px 20px;
+    }
+    
+    .servico-includes {
+        padding: 15px;
+    }
+    
+    /* Agendamento */
     .form-agendamento {
         padding: 30px 20px;
     }
     
     .horarios-grid {
         grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+    }
+    
+    .horario-btn {
+        padding: 14px 8px;
+        font-size: 14px;
     }
     
     .pagamento-btns {
         grid-template-columns: 1fr;
+        gap: 12px;
     }
     
+    .btn-pagamento {
+        padding: 16px;
+        font-size: 15px;
+    }
+    
+    /* Modal */
     .modal-content {
         width: 95%;
+        margin: 10% auto;
         padding: 30px 20px;
     }
     
+    .qrcode-placeholder {
+        width: 180px;
+        height: 180px;
+    }
+    
+    .pix-key {
+        flex-direction: column;
+    }
+    
+    .pix-key button {
+        width: 100%;
+    }
+    
+    /* Localização */
+    .info-card {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .mapa-container {
+        height: 350px;
+    }
+    
+    .btn-abrir-maps {
+        padding: 12px 20px;
+        font-size: 14px;
+    }
+    
+    /* CTA Section */
+    .cta-content h2 {
+        font-size: 32px;
+    }
+    
+    .cta-content p {
+        font-size: 16px;
+    }
+    
+    .cta-buttons {
+        flex-direction: column;
+        width: 100%;
+    }
+    
+    .cta-buttons .btn-primary,
+    .cta-buttons .btn-secondary {
+        width: 100%;
+        max-width: 350px;
+    }
+    
+    /* Footer */
     .footer-content {
         grid-template-columns: 1fr;
         gap: 30px;
+        text-align: center;
     }
     
+    .footer-logo {
+        justify-content: center;
+    }
+    
+    .footer-social {
+        justify-content: center;
+    }
+    
+    .footer-hours li,
+    .footer-contact li {
+        justify-content: center;
+    }
+    
+    /* Botões Flutuantes */
     .whatsapp-float {
         width: 55px;
         height: 55px;
@@ -1433,44 +1667,414 @@ nav {
         bottom: 20px;
         right: 20px;
     }
+    
+    .btn-admin {
+        bottom: 90px;
+        right: 20px;
+        width: 45px;
+        height: 45px;
+        font-size: 18px;
+    }
+    
+    .whatsapp-tooltip {
+        display: none; /* Oculta tooltip no mobile */
+    }
+    
+    /* Admin Panel */
+    .modal-admin-content {
+        width: 100%;
+        margin: 0;
+        border-radius: 0;
+        max-height: 100vh;
+    }
+    
+    .admin-section {
+        padding: 20px;
+    }
+    
+    .admin-tabs {
+        padding: 0 20px;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+    
+    .tab-content {
+        padding: 0 20px 20px;
+    }
+    
+    .tab-btn {
+        font-size: 14px;
+        padding: 12px 20px;
+    }
+    
+    .upload-area {
+        height: 200px;
+    }
+    
+    .foto-admin-item,
+    .servico-admin-item,
+    .promocao-admin-item {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .foto-admin-item img {
+        width: 100%;
+        height: auto;
+        max-height: 200px;
+    }
+    
+    .servico-admin-acoes,
+    .promocao-admin-acoes {
+        width: 100%;
+        justify-content: center;
+    }
+    
+    .lista-fotos-admin,
+    .lista-servicos-admin,
+    .lista-promocoes-admin {
+        gap: 15px;
+    }
+    
+    /* Banner Promoção */
+    .banner-promocao {
+        padding: 12px 0;
+    }
+    
+    .promocao-content {
+        flex-direction: column;
+        gap: 10px;
+        padding: 0 10px;
+    }
+    
+    .promocao-text {
+        text-align: center;
+    }
+    
+    .promocao-text strong {
+        font-size: 16px;
+    }
+    
+    .promocao-text span {
+        font-size: 13px;
+    }
 }
 
+/* ───────────────────────────────────────────────────────────────────────────
+   MOBILE PORTRAIT (até 480px) - Smartphones
+   ─────────────────────────────────────────────────────────────────────────── */
 @media (max-width: 480px) {
+    /* Hero */
     .hero-title {
         font-size: 32px;
     }
     
-    .btn-primary, .btn-secondary {
-        padding: 14px 30px;
+    .hero-subtitle {
         font-size: 14px;
+    }
+    
+    .hero-badge {
+        font-size: 11px;
+        padding: 6px 15px;
+    }
+    
+    .btn-primary, .btn-secondary {
+        padding: 14px 25px;
+        font-size: 14px;
+    }
+    
+    .stat-number {
+        font-size: 28px;
+    }
+    
+    .stat-label {
+        font-size: 12px;
+    }
+    
+    /* Seções */
+    .section {
+        padding: 40px 15px;
     }
     
     .section-title {
         font-size: 28px;
     }
     
+    .section-subtitle {
+        font-size: 14px;
+    }
+    
+    .section-badge {
+        font-size: 11px;
+        padding: 5px 15px;
+    }
+    
+    /* Logo */
+    .logo img {
+        height: 40px;
+        width: 40px;
+    }
+    
+    .logo-title {
+        font-size: 20px;
+    }
+    
+    .logo-subtitle {
+        font-size: 9px;
+    }
+    
+    /* Sobre */
+    .sobre-description {
+        font-size: 16px;
+    }
+    
+    .feature-item {
+        font-size: 14px;
+    }
+    
+    /* Galeria */
+    .galeria-item {
+        height: 280px;
+    }
+    
+    .galeria-info h3 {
+        font-size: 20px;
+    }
+    
+    .galeria-info p {
+        font-size: 13px;
+    }
+    
+    /* Serviços */
+    .servico-icon {
+        width: 70px;
+        height: 70px;
+    }
+    
+    .servico-icon i {
+        font-size: 32px;
+    }
+    
+    .servico-card h3 {
+        font-size: 20px;
+    }
+    
+    .servico-descricao {
+        font-size: 13px;
+    }
+    
+    .preco-valor {
+        font-size: 32px;
+    }
+    
+    /* Agendamento */
+    .form-agendamento {
+        padding: 20px 15px;
+    }
+    
+    .form-group label {
+        font-size: 14px;
+    }
+    
+    .form-group input,
+    .form-group select {
+        padding: 12px 15px;
+        font-size: 14px;
+    }
+    
     .horarios-grid {
         grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
+    }
+    
+    .horario-btn {
+        padding: 12px 6px;
+        font-size: 13px;
+    }
+    
+    .resumo-box h3 {
+        font-size: 20px;
+    }
+    
+    .resumo-box p {
+        font-size: 14px;
+    }
+    
+    .btn-confirmar {
+        padding: 16px;
+        font-size: 16px;
+    }
+    
+    /* Modal */
+    .modal-content h2 {
+        font-size: 26px;
+    }
+    
+    .confirmacao-info p {
+        font-size: 14px;
+    }
+    
+    .qrcode-placeholder {
+        width: 150px;
+        height: 150px;
+    }
+    
+    /* Localização */
+    .info-icon {
+        width: 50px;
+        height: 50px;
+        font-size: 20px;
+    }
+    
+    .info-text h4 {
+        font-size: 18px;
+    }
+    
+    .info-text p {
+        font-size: 14px;
+    }
+    
+    .mapa-container {
+        height: 300px;
+    }
+    
+    /* CTA */
+    .cta-section {
+        padding: 50px 15px;
+    }
+    
+    .cta-content h2 {
+        font-size: 26px;
+    }
+    
+    .cta-content p {
+        font-size: 14px;
+    }
+    
+    /* Footer */
+    .footer {
+        padding: 40px 15px 20px;
+    }
+    
+    .footer-logo img {
+        height: 40px;
+        width: 40px;
+    }
+    
+    .footer-logo span {
+        font-size: 18px;
+    }
+    
+    .footer-section h4 {
+        font-size: 18px;
+    }
+    
+    .footer-desc,
+    .footer-hours li,
+    .footer-contact li {
+        font-size: 13px;
+    }
+    
+    .footer-social a {
+        width: 35px;
+        height: 35px;
+        font-size: 16px;
+    }
+    
+    /* Admin */
+    .admin-header h2 {
+        font-size: 22px;
+    }
+    
+    .tab-btn {
+        font-size: 12px;
+        padding: 10px 15px;
+    }
+    
+    .upload-section h3,
+    .fotos-gerenciar h3 {
+        font-size: 18px;
+    }
+    
+    .btn-confirmar {
+        font-size: 15px;
     }
 }
 
-/* ===== ANIMAÇÕES EXTRAS ===== */
-@keyframes pulse {
-    0%, 100% {
-        transform: scale(1);
+/* ───────────────────────────────────────────────────────────────────────────
+   LANDSCAPE MODE - Orientação Paisagem em Mobile
+   ─────────────────────────────────────────────────────────────────────────── */
+@media (max-height: 600px) and (orientation: landscape) {
+    .hero {
+        min-height: auto;
+        padding: 100px 20px 40px;
     }
-    50% {
-        transform: scale(1.05);
+    
+    .hero-title {
+        font-size: 36px;
+    }
+    
+    .hero-stats {
+        flex-direction: row;
+        gap: 20px;
+    }
+    
+    .stat-item {
+        padding: 15px;
+    }
+    
+    .section {
+        padding: 50px 20px;
     }
 }
 
-.whatsapp-float {
-    animation: pulse 2s infinite;
+/* ───────────────────────────────────────────────────────────────────────────
+   MELHORIAS DE TOUCH E ACESSIBILIDADE MOBILE
+   ─────────────────────────────────────────────────────────────────────────── */
+@media (max-width: 768px) {
+    /* Aumenta área de toque dos botões */
+    button,
+    .btn-primary,
+    .btn-secondary,
+    .nav-link,
+    .horario-btn {
+        min-height: 44px; /* Tamanho mínimo recomendado para touch */
+    }
+    
+    /* Melhora scroll em listas */
+    .admin-tabs,
+    .horarios-grid {
+        -webkit-overflow-scrolling: touch;
+    }
+    
+    /* Remove hover effects em touch devices */
+    .servico-card:hover,
+    .galeria-item:hover,
+    .info-card:hover {
+        transform: none;
+    }
+    
+    /* Overlay sempre visível em mobile */
+    .galeria-overlay {
+        opacity: 1;
+        background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, transparent 70%);
+    }
 }
 
-/* Smooth scroll */
+/* ───────────────────────────────────────────────────────────────────────────
+   SMOOTH SCROLL E PERFORMANCE
+   ─────────────────────────────────────────────────────────────────────────── */
 html {
-    scroll-padding-top: 100px;
+    scroll-padding-top: 100px; /* Compensa header fixo */
+}
+
+/* Otimização de performance para animações */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
 }
 
 
@@ -2367,3 +2971,191 @@ html {
         max-width: 300px;
     }
 }
+
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   MELHORIAS ESPECÍFICAS PARA TOUCH DEVICES
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* Remove efeitos de hover em dispositivos touch */
+.mobile-device .servico-card:hover,
+.mobile-device .galeria-item:hover img,
+.mobile-device .info-card:hover {
+    transform: none;
+}
+
+/* Melhora feedback visual em touch */
+.mobile-device button:active,
+.mobile-device .btn-primary:active,
+.mobile-device .btn-secondary:active,
+.mobile-device .horario-btn:active {
+    opacity: 0.8;
+    transform: scale(0.98);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   ANIMAÇÕES EXTRAS
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* Animação de pulse no WhatsApp */
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.05);
+    }
+}
+
+.whatsapp-float {
+    animation: pulse 2s infinite;
+}
+
+/* Animação de fade in para elementos */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Aplica animação quando elementos entram na viewport */
+.section {
+    animation: fadeIn 0.6s ease-out;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   OTIMIZAÇÕES DE PERFORMANCE
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* Força aceleração de hardware para animações suaves */
+.hero,
+.galeria-item,
+.servico-card,
+.modal,
+nav {
+    will-change: transform;
+    transform: translateZ(0);
+    -webkit-transform: translateZ(0);
+}
+
+/* Otimiza renderização de imagens */
+img {
+    image-rendering: -webkit-optimize-contrast;
+    image-rendering: crisp-edges;
+}
+
+/* Suaviza scroll em iOS */
+body {
+    -webkit-overflow-scrolling: touch;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   ESTADOS DE FOCO PARA ACESSIBILIDADE
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* Melhora visibilidade do foco para navegação por teclado */
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+a:focus-visible {
+    outline: 3px solid var(--primary-gold);
+    outline-offset: 2px;
+}
+
+/* Remove outline padrão mas mantém para navegação por teclado */
+button:focus:not(:focus-visible),
+input:focus:not(:focus-visible),
+select:focus:not(:focus-visible),
+a:focus:not(:focus-visible) {
+    outline: none;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   IMPRESSÃO (PRINT STYLES)
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+@media print {
+    /* Oculta elementos desnecessários na impressão */
+    header,
+    .whatsapp-float,
+    .btn-admin,
+    .hero-buttons,
+    .scroll-indicator,
+    .banner-promocao,
+    footer {
+        display: none !important;
+    }
+    
+    /* Ajusta cores para impressão */
+    body {
+        background: white;
+        color: black;
+    }
+    
+    .section {
+        page-break-inside: avoid;
+    }
+    
+    /* Remove sombras e efeitos */
+    * {
+        box-shadow: none !important;
+        text-shadow: none !important;
+    }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   DARK MODE SUPPORT (OPCIONAL)
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+@media (prefers-color-scheme: dark) {
+    /* O site já é dark por padrão, mas pode adicionar ajustes aqui */
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   LOADING STATES
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* Skeleton loading para imagens */
+img:not([src]) {
+    background: linear-gradient(90deg, var(--bg-medium) 25%, var(--bg-light) 50%, var(--bg-medium) 75%);
+    background-size: 200% 100%;
+    animation: loading 1.5s infinite;
+}
+
+@keyframes loading {
+    0% {
+        background-position: 200% 0;
+    }
+    100% {
+        background-position: -200% 0;
+    }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   UTILITY CLASSES
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* Classes utilitárias para uso geral */
+.text-center { text-align: center; }
+.text-left { text-align: left; }
+.text-right { text-align: right; }
+
+.mt-1 { margin-top: 10px; }
+.mt-2 { margin-top: 20px; }
+.mt-3 { margin-top: 30px; }
+
+.mb-1 { margin-bottom: 10px; }
+.mb-2 { margin-bottom: 20px; }
+.mb-3 { margin-bottom: 30px; }
+
+.hidden { display: none !important; }
+.visible { display: block !important; }
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   FIM DO ARQUIVO CSS
+   ═══════════════════════════════════════════════════════════════════════════ */
