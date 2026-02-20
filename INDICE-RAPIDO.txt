@@ -1,0 +1,185 @@
+╔═══════════════════════════════════════════════════════════════════════════╗
+║                    ÍNDICE RÁPIDO - MDK BARBER                             ║
+║                   Guia de Localização no Código                           ║
+╚═══════════════════════════════════════════════════════════════════════════╝
+
+═══════════════════════════════════════════════════════════════════════════
+📄 INDEX.HTML - LOCALIZAÇÃO DAS SEÇÕES
+═══════════════════════════════════════════════════════════════════════════
+
+┌─ HEADER (Menu de Navegação) ─────────────────────── Linhas 16-50
+├─ HERO (Seção Principal) ────────────────────────── Linhas 52-90
+├─ SOBRE (História da Barbearia) ─────────────────── Linhas 92-130
+├─ GALERIA (Fotos dos Cortes) ────────────────────── Linhas 132-200
+├─ SERVIÇOS (Cards de Serviços) ──────────────────── Linhas 202-280
+├─ AGENDAMENTO (Formulário) ──────────────────────── Linhas 282-360
+├─ LOCALIZAÇÃO (Mapa e Contato) ──────────────────── Linhas 362-450
+├─ CTA (Call-to-Action) ──────────────────────────── Linhas 452-470
+├─ PAINEL ADMIN (Modal) ──────────────────────────── Linhas 472-650
+└─ FOOTER (Rodapé) ───────────────────────────────── Linhas 652-700
+
+═══════════════════════════════════════════════════════════════════════════
+🎨 STYLE.CSS - LOCALIZAÇÃO DOS ESTILOS
+═══════════════════════════════════════════════════════════════════════════
+
+┌─ VARIÁVEIS CSS ──────────────────────────────────── Linhas 1-15
+├─ RESET E BASE ──────────────────────────────────── Linhas 16-40
+├─ HEADER ────────────────────────────────────────── Linhas 41-120
+├─ HERO SECTION ──────────────────────────────────── Linhas 121-250
+├─ SEÇÕES GERAIS ─────────────────────────────────── Linhas 251-300
+├─ SOBRE ─────────────────────────────────────────── Linhas 301-380
+├─ GALERIA ───────────────────────────────────────── Linhas 381-480
+├─ SERVIÇOS ──────────────────────────────────────── Linhas 481-650
+├─ AGENDAMENTO ───────────────────────────────────── Linhas 651-850
+├─ MODAL PAGAMENTO ───────────────────────────────── Linhas 851-950
+├─ LOCALIZAÇÃO ───────────────────────────────────── Linhas 951-1050
+├─ CTA SECTION ───────────────────────────────────── Linhas 1051-1100
+├─ PAINEL ADMIN ──────────────────────────────────── Linhas 1101-1450
+├─ FOOTER ────────────────────────────────────────── Linhas 1451-1550
+├─ BOTÕES FLUTUANTES ─────────────────────────────── Linhas 1551-1600
+└─ RESPONSIVO ────────────────────────────────────── Linhas 1601-1750
+
+═══════════════════════════════════════════════════════════════════════════
+⚙️ SCRIPTY.JS - LOCALIZAÇÃO DAS FUNÇÕES
+═══════════════════════════════════════════════════════════════════════════
+
+🔧 CONFIGURAÇÕES E VARIÁVEIS GLOBAIS
+├─ Horários Disponíveis ──────────────────────────── Linhas 1-20
+├─ Horários Ocupados ─────────────────────────────── Linhas 21-30
+├─ Agendamento Atual ─────────────────────────────── Linhas 31-40
+├─ Credenciais Admin ─────────────────────────────── Linhas 50-60
+├─ Serviços Disponíveis ──────────────────────────── Linhas 70-120
+├─ Promoções Ativas ──────────────────────────────── Linhas 130-140
+├─ Galeria de Fotos ──────────────────────────────── Linhas 150-200
+└─ Dados de Localização ──────────────────────────── Linhas 210-220
+
+📅 SISTEMA DE AGENDAMENTO
+├─ carregarHorarios() ────────────────────────────── Linha ~250
+├─ selecionarHorario() ───────────────────────────── Linha ~280
+├─ verificarResumo() ─────────────────────────────── Linha ~310
+├─ selecionarPagamento() ─────────────────────────── Linha ~340
+├─ mostrarModalPagamento() ───────────────────────── Linha ~370
+├─ copiarChavePix() ──────────────────────────────── Linha ~450
+├─ fecharModal() ─────────────────────────────────── Linha ~460
+└─ formatarData() ────────────────────────────────── Linha ~470
+
+🔐 AUTENTICAÇÃO E ADMIN
+├─ abrirPainelAdmin() ────────────────────────────── Linha ~500
+├─ fecharPainelAdmin() ───────────────────────────── Linha ~520
+├─ fazerLoginAdmin() ─────────────────────────────── Linha ~530
+├─ mostrarAreaAdmin() ────────────────────────────── Linha ~550
+├─ fazerLogoutAdmin() ────────────────────────────── Linha ~570
+└─ trocarTab() ───────────────────────────────────── Linha ~590
+
+📸 GERENCIAMENTO DE GALERIA
+├─ previewFoto() ─────────────────────────────────── Linha ~620
+├─ adicionarFoto() ───────────────────────────────── Linha ~640
+├─ removerFoto() ─────────────────────────────────── Linha ~680
+├─ salvarGaleria() ───────────────────────────────── Linha ~700
+├─ carregarGaleria() ─────────────────────────────── Linha ~710
+└─ carregarFotosAdmin() ──────────────────────────── Linha ~750
+
+✂️ GERENCIAMENTO DE SERVIÇOS
+├─ adicionarServico() ────────────────────────────── Linha ~800
+├─ editarServico() ───────────────────────────────── Linha ~840
+├─ removerServico() ──────────────────────────────── Linha ~860
+├─ destacarServico() ─────────────────────────────── Linha ~880
+├─ salvarServicos() ──────────────────────────────── Linha ~900
+├─ carregarServicos() ────────────────────────────── Linha ~910
+├─ carregarServicosAdmin() ───────────────────────── Linha ~960
+└─ atualizarSelectServicos() ─────────────────────── Linha ~1010
+
+🏷️ GERENCIAMENTO DE PROMOÇÕES
+├─ adicionarPromocao() ───────────────────────────── Linha ~1060
+├─ togglePromocao() ──────────────────────────────── Linha ~1090
+├─ removerPromocao() ─────────────────────────────── Linha ~1110
+├─ salvarPromocoes() ─────────────────────────────── Linha ~1130
+├─ verificarPromocoes() ──────────────────────────── Linha ~1140
+└─ carregarPromocoesAdmin() ──────────────────────── Linha ~1180
+
+📍 GERENCIAMENTO DE LOCALIZAÇÃO
+├─ salvarLocalizacao() ───────────────────────────── Linha ~1240
+├─ carregarLocalizacao() ─────────────────────────── Linha ~1270
+├─ atualizarPreviewLocalizacao() ─────────────────── Linha ~1320
+└─ abrirNoMaps() ─────────────────────────────────── Linha ~1340
+
+📋 GERENCIAMENTO DE AGENDAMENTOS (ADMIN)
+├─ carregarAgendamentosAdmin() ───────────────────── Linha ~1360
+└─ liberarHorario() ──────────────────────────────── Linha ~1400
+
+🎨 INTERFACE E UX
+├─ toggleMenu() ──────────────────────────────────── Linha ~1430
+├─ Máscara de Telefone ───────────────────────────── Linha ~1450
+├─ Máscara de CEP ────────────────────────────────── Linha ~1470
+└─ Event Listeners ───────────────────────────────── Linha ~1490
+
+═══════════════════════════════════════════════════════════════════════════
+🔍 BUSCA RÁPIDA POR FUNCIONALIDADE
+═══════════════════════════════════════════════════════════════════════════
+
+QUERO ALTERAR...                          ARQUIVO         LINHA/SEÇÃO
+─────────────────────────────────────────────────────────────────────────
+Cores do site                             style.css       1-15
+Logo da barbearia                         index.html      18-24
+Menu de navegação                         index.html      27-33
+Horários disponíveis                      scripty.js      10-15
+Credenciais do admin                      scripty.js      50-55
+Texto do Hero                             index.html      60-70
+Estatísticas (5000+ clientes)             index.html      75-85
+Fotos da galeria                          Admin Panel     Aba Galeria
+Serviços e preços                         Admin Panel     Aba Serviços
+Criar promoção                            Admin Panel     Aba Promoções
+Endereço e mapa                           Admin Panel     Aba Localização
+Horário de funcionamento                  index.html      395-410
+Informações de contato                    index.html      415-430
+Rodapé (footer)                           index.html      652-700
+WhatsApp                                  index.html      Buscar "wa.me"
+
+═══════════════════════════════════════════════════════════════════════════
+🐛 PROBLEMAS COMUNS E ONDE RESOLVER
+═══════════════════════════════════════════════════════════════════════════
+
+PROBLEMA                                  ONDE VERIFICAR
+─────────────────────────────────────────────────────────────────────────
+Admin não loga                            scripty.js      Linha ~50
+Horários não bloqueiam                    scripty.js      Linha ~250
+Fotos não aparecem                        scripty.js      Linha ~640
+Mapa não carrega                          Admin Panel     Aba Localização
+Promoção não aparece                      scripty.js      Linha ~1140
+Serviço não atualiza                      scripty.js      Linha ~900
+Menu mobile não abre                      scripty.js      Linha ~1430
+Telefone não formata                      scripty.js      Linha ~1450
+
+═══════════════════════════════════════════════════════════════════════════
+📦 ARMAZENAMENTO (localStorage)
+═══════════════════════════════════════════════════════════════════════════
+
+CHAVE                    CONTEÚDO                    GERENCIADO EM
+─────────────────────────────────────────────────────────────────────────
+adminLogado              Estado de login             scripty.js ~530
+galeriaFotos             Array de fotos              scripty.js ~700
+servicosDisponiveis      Array de serviços           scripty.js ~900
+promocoesAtivas          Array de promoções          scripty.js ~1130
+dadosLocalizacao         Objeto com endereço         scripty.js ~1240
+
+═══════════════════════════════════════════════════════════════════════════
+📚 DOCUMENTAÇÃO COMPLETA
+═══════════════════════════════════════════════════════════════════════════
+
+Para informações detalhadas, consulte:
+├─ DOCUMENTACAO-CODIGO.md ─── Documentação completa de todas as funções
+├─ ADMIN-INFO.txt ──────────── Informações de acesso e uso do admin
+└─ Este arquivo ───────────── Índice rápido para navegação
+
+═══════════════════════════════════════════════════════════════════════════
+💡 DICAS DE MANUTENÇÃO
+═══════════════════════════════════════════════════════════════════════════
+
+1. Sempre faça backup antes de editar
+2. Use o console do navegador (F12) para debugar
+3. Teste em diferentes dispositivos (mobile, tablet, desktop)
+4. Limpe o localStorage se houver problemas: localStorage.clear()
+5. Verifique se o Font Awesome está carregando (ícones)
+6. Para produção, implemente um backend real
+
+═══════════════════════════════════════════════════════════════════════════

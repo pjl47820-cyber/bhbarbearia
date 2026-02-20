@@ -1,0 +1,106 @@
+═══════════════════════════════════════════════════════════
+    MDK BARBER - PAINEL ADMINISTRATIVO
+═══════════════════════════════════════════════════════════
+
+🔐 CREDENCIAIS DE ACESSO
+────────────────────────────────────────────────────────────
+Usuário: admin
+Senha: mdk2024
+
+📱 COMO ACESSAR
+────────────────────────────────────────────────────────────
+1. Clique no ícone de cadeado (🔒) no canto inferior direito
+2. Digite as credenciais acima
+3. Clique em "Entrar"
+
+✨ FUNCIONALIDADES DO PAINEL
+────────────────────────────────────────────────────────────
+
+📸 GERENCIAR GALERIA
+   • Adicionar fotos direto do celular ou computador
+   • Tirar foto com a câmera do celular
+   • Adicionar título, descrição e tag para cada foto
+   • Remover fotos da galeria
+   • Fotos são salvas localmente no navegador
+
+✂️ SERVIÇOS E PREÇOS
+   • Adicionar novos serviços
+   • Editar preços dos serviços existentes
+   • Definir duração de cada serviço
+   • Escolher ícone para o serviço
+   • Destacar serviço como "Mais Popular"
+   • Remover serviços
+   • Adicionar descrição e itens inclusos
+
+🏷️ PROMOÇÕES
+   • Criar promoções com desconto percentual
+   • Definir período de validade (data início e fim)
+   • Escolher cor do badge da promoção
+   • Ativar/Desativar promoções
+   • Banner automático no topo do site quando ativa
+   • Remover promoções
+
+� LOCALIZAÇÃO
+   • Configurar endereço completo da barbearia
+   • Adicionar link do Google Maps
+   • Incorporar mapa interativo no site
+   • Atualizar informações de contato
+   • Preview em tempo real das alterações
+
+📅 AGENDAMENTOS
+   • Visualizar todos os horários agendados
+   • Organizado por data
+   • Liberar horários ocupados
+   • Gerenciar disponibilidade
+
+💾 ARMAZENAMENTO
+────────────────────────────────────────────────────────────
+Todos os dados são salvos localmente no navegador usando
+localStorage. Para uso em produção, recomenda-se integrar
+com um backend e banco de dados.
+
+⚠️ IMPORTANTE
+────────────────────────────────────────────────────────────
+• As fotos enviadas são convertidas em Base64 e salvas
+  no navegador
+• Não limpe os dados do navegador ou perderá as informações
+• Para produção, implemente um backend seguro
+• Altere as credenciais padrão em scripty.js
+
+🔧 ALTERAR CREDENCIAIS
+────────────────────────────────────────────────────────────
+Edite o arquivo scripty.js e procure por:
+
+const ADMIN_CREDENTIALS = {
+    user: 'admin',
+    pass: 'mdk2024'
+};
+
+Altere os valores conforme necessário.
+
+═══════════════════════════════════════════════════════════
+
+
+📍 COMO CONFIGURAR O GOOGLE MAPS
+────────────────────────────────────────────────────────────
+
+1. OBTER LINK DO GOOGLE MAPS:
+   • Acesse https://maps.google.com
+   • Busque o endereço da sua barbearia
+   • Clique no botão "Compartilhar"
+   • Copie o link fornecido
+
+2. OBTER CÓDIGO EMBED DO MAPA:
+   • No Google Maps, com seu endereço aberto
+   • Clique em "Compartilhar"
+   • Selecione a aba "Incorporar mapa"
+   • Escolha o tamanho (recomendado: Grande)
+   • Copie todo o código HTML fornecido
+   • Cole no campo "Código Embed do Mapa"
+
+3. EXEMPLO DE CÓDIGO EMBED:
+   <iframe src="https://www.google.com/maps/embed?pb=..."
+   width="600" height="450" style="border:0;" 
+   allowfullscreen="" loading="lazy"></iframe>
+
+═══════════════════════════════════════════════════════════
